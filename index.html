@@ -1,365 +1,510 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Igualdad de Género - Información</title>
-<!-- Tailwind CSS -->
-<script src="https://cdn.tailwindcss.com"></script>
-<!-- Phosphor Icons -->
-<script src="https://unpkg.com/@phosphor-icons/web"></script>
-
-<!-- Tailwind Configuration for Custom Colors -->
-<script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            50: '#f5f3ff',
-                            100: '#ede9fe',
-                            500: '#8b5cf6',
-                            600: '#7c3aed',
-                            700: '#6d28d9',
-                            900: '#4c1d95',
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'sans-serif'],
-                    }
-                }
-            }
-        }
-</script>
-<style>
-        /* Import Inter font for a cleaner look */
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
-
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #f8fafc;
-        }
-
-        .fade-in {
-            animation: fadeIn 0.8s ease-in-out;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Igualdad de Género - Información</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <!-- Tailwind Configuration for Custom Colors -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f5f3ff',
+                            100: '#ede9fe',
+                            500: '#8b5cf6',
+                            600: '#7c3aed',
+                            700: '#6d28d9',
+                            900: '#4c1d95',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Import Inter font for a cleaner look */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.8s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
 </head>
 <body class="text-slate-800 antialiased min-h-screen flex flex-col">
 
-<!-- Navbar -->
-<nav class="bg-white shadow-sm sticky top-0 z-50">
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-<div class="flex justify-between h-16">
-<div class="flex items-center">
-<i class="ph-fill ph-scales text-brand-600 text-3xl mr-2"></i>
-<span class="font-bold text-xl text-brand-900 tracking-tight">Igualdad<span class="text-brand-500">Género</span></span>
-</div>
-<!-- Desktop Menu -->
-<div class="hidden md:flex space-x-8 items-center">
-<a href="#informacion" class="text-brand-600 border-b-2 border-brand-600 font-medium px-1 py-5">Información</a>
-<a href="#acerca" class="text-slate-500 hover:text-brand-600 transition duration-200 font-medium px-1 py-5">Acerca de nosotros</a>
-<a href="#ods" class="text-slate-500 hover:text-brand-600 transition duration-200 font-medium px-1 py-5">ODS</a>
-<a href="#" class="text-slate-500 hover:text-brand-600 transition duration-200 font-medium px-1 py-5">Denuncias</a>
-</div>
-<!-- Mobile Menu Button -->
-<div class="flex items-center md:hidden">
-<button id="mobile-menu-btn" class="text-slate-500 hover:text-brand-600 focus:outline-none">
-<i class="ph ph-list text-3xl"></i>
-</button>
-</div>
-</div>
-</div>
-<!-- Mobile Menu Panel (Hidden by default) -->
-<div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100">
-<div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-<a href="#informacion" class="block px-3 py-2 rounded-md text-base font-medium text-brand-700 bg-brand-50">Información</a>
-<a href="#acerca" class="block px-3 py-2 rounded-md text-base font-medium text-slate-600 hover:text-brand-700 hover:bg-brand-50">Acerca de nosotros</a>
-<a href="#ods" class="block px-3 py-2 rounded-md text-base font-medium text-slate-600 hover:text-brand-700 hover:bg-brand-50">ODS</a>
-<a href="#" class="block px-3 py-2 rounded-md text-base font-medium text-slate-600 hover:text-brand-700 hover:bg-brand-50">Denuncias</a>
-</div>
-</div>
-</nav>
+    <!-- Navbar -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <i class="ph-fill ph-scales text-brand-600 text-3xl mr-2"></i>
+                    <span class="font-bold text-xl text-brand-900 tracking-tight">Igualdad<span class="text-brand-500">Género</span></span>
+                </div>
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#informacion" class="text-brand-600 border-b-2 border-brand-600 font-medium px-1 py-5">Información</a>
+                    <a href="#acerca" class="text-slate-500 hover:text-brand-600 transition duration-200 font-medium px-1 py-5">Acerca de nosotros</a>
+                    <a href="#ods" class="text-slate-500 hover:text-brand-600 transition duration-200 font-medium px-1 py-5">ODS</a>
+                    <a href="#blog" class="text-slate-500 hover:text-brand-600 transition duration-200 font-medium px-1 py-5">Blog</a>
+                    <a href="#" class="text-slate-500 hover:text-brand-600 transition duration-200 font-medium px-1 py-5">Denuncias</a>
+                </div>
+                <!-- Mobile Menu Button -->
+                <div class="flex items-center md:hidden">
+                    <button id="mobile-menu-btn" class="text-slate-500 hover:text-brand-600 focus:outline-none">
+                        <i class="ph ph-list text-3xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu Panel (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#informacion" class="block px-3 py-2 rounded-md text-base font-medium text-brand-700 bg-brand-50">Información</a>
+                <a href="#acerca" class="block px-3 py-2 rounded-md text-base font-medium text-slate-600 hover:text-brand-700 hover:bg-brand-50">Acerca de nosotros</a>
+                <a href="#ods" class="block px-3 py-2 rounded-md text-base font-medium text-slate-600 hover:text-brand-700 hover:bg-brand-50">ODS</a>
+                <a href="#blog" class="block px-3 py-2 rounded-md text-base font-medium text-slate-600 hover:text-brand-700 hover:bg-brand-50">Blog</a>
+                <a href="#" class="block px-3 py-2 rounded-md text-base font-medium text-slate-600 hover:text-brand-700 hover:bg-brand-50">Denuncias</a>
+            </div>
+        </div>
+    </nav>
 
-<!-- Hero Section -->
-<header id="informacion" class="bg-brand-50 py-16 sm:py-24 fade-in scroll-mt-20">
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center gap-12">
-<div class="md:w-1/2">
-<span class="text-brand-600 font-semibold tracking-wide uppercase text-sm mb-2 block">Sección Informativa</span>
-<h1 class="text-4xl sm:text-5xl font-extrabold text-slate-900 leading-tight mb-6">
-                    ¿Qué es la Desigualdad de Género?
-</h1>
-<p class="text-lg text-slate-600 mb-6 leading-relaxed">
-                    Se refiere a la discriminación y valoración injusta que sufren personas (principalmente mujeres y niñas, pero también otros géneros) debido a su sexo o identidad de género.
-</p>
-<p class="text-lg text-slate-600 leading-relaxed mb-8">
-                    No se trata simplemente de la existencia de diferencias biológicas, sino de las <strong>expectativas y roles sociales</strong> que se imponen a las personas, limitando su acceso a derechos, oportunidades y recursos.
-</p>
-<button class="bg-brand-600 hover:bg-brand-700 text-white font-medium py-3 px-6 rounded-full transition duration-300 shadow-lg shadow-brand-500/30 flex items-center">
-                    Descubrir más <i class="ph ph-arrow-right ml-2 text-xl"></i>
-</button>
-</div>
-<div class="md:w-1/2 w-full">
-<!-- Using a relevant placeholder image -->
-<img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?ixlib=rb-4.0.3&auto=format&fit=crop&w=… 
-                     alt="" 
-                     class="rounded-2xl shadow-2xl object-cover w-full h-80 sm:h-[400px]"
-                     onerror="this.src='https://via.placeholder.com/1000x800?text=Igualdad+de+Género'">
-</div>
-</div>
-</header>
+    <!-- Hero Section -->
+    <header id="informacion" class="bg-brand-50 py-16 sm:py-24 fade-in scroll-mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center gap-12">
+            <div class="md:w-1/2">
+                <span class="text-brand-600 font-semibold tracking-wide uppercase text-sm mb-2 block">Sección Informativa</span>
+                <h1 class="text-4xl sm:text-5xl font-extrabold text-slate-900 leading-tight mb-6">
+                    ¿Qué es la Desigualdad de Género?
+                </h1>
+                <p class="text-lg text-slate-600 mb-6 leading-relaxed">
+                    Se refiere a la discriminación y valoración injusta que sufren personas (principalmente mujeres y niñas, pero también otros géneros) debido a su sexo o identidad de género.
+                </p>
+                <p class="text-lg text-slate-600 leading-relaxed mb-8">
+                    No se trata simplemente de la existencia de diferencias biológicas, sino de las <strong>expectativas y roles sociales</strong> que se imponen a las personas, limitando su acceso a derechos, oportunidades y recursos.
+                </p>
+                <button class="bg-brand-600 hover:bg-brand-700 text-white font-medium py-3 px-6 rounded-full transition duration-300 shadow-lg shadow-brand-500/30 flex items-center">
+                    Descubrir más <i class="ph ph-arrow-right ml-2 text-xl"></i>
+                </button>
+            </div>
+            <div class="md:w-1/2 w-full">
+                <!-- Using a relevant placeholder image -->
+                <img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
+                     alt="" 
+                     class="rounded-2xl shadow-2xl object-cover w-full h-80 sm:h-[400px]"
+                     onerror="this.src='https://via.placeholder.com/1000x800?text=Igualdad+de+Género'">
+            </div>
+        </div>
+    </header>
 
-<!-- Main Content -->
-<main class="flex-grow w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-20">
+    <!-- Main Content -->
+    <main class="flex-grow w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-20">
 
-<!-- Causas Section -->
-<section class="fade-in" style="animation-delay: 0.2s;">
-<div class="text-center mb-12">
-<h2 class="text-3xl font-bold text-slate-900 mb-4">Causas Principales</h2>
-<div class="w-24 h-1 bg-brand-500 mx-auto rounded-full"></div>
-</div>
+        <!-- Causas Section -->
+        <section class="fade-in" style="animation-delay: 0.2s;">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4">Causas Principales</h2>
+                <div class="w-24 h-1 bg-brand-500 mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition duration-300">
+                    <div class="w-12 h-12 bg-brand-100 rounded-xl flex items-center justify-center mb-6 text-brand-600">
+                        <i class="ph ph-mask-happy text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-3">Normas y Estereotipos</h3>
+                    <p class="text-slate-600">Creencia arraigada de que existen roles "naturales" para cada género. Ej: mujeres en el cuidado, hombres en la provisión económica.</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition duration-300">
+                    <div class="w-12 h-12 bg-brand-100 rounded-xl flex items-center justify-center mb-6 text-brand-600">
+                        <i class="ph ph-scales text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-3">Leyes Discriminatorias</h3>
+                    <p class="text-slate-600">Legislaciones que impiden a las mujeres heredar, abrir cuentas bancarias sin permiso, o tener el mismo derecho a pensión.</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition duration-300">
+                    <div class="w-12 h-12 bg-brand-100 rounded-xl flex items-center justify-center mb-6 text-brand-600">
+                        <i class="ph ph-briefcase text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-3">División del Trabajo</h3>
+                    <p class="text-slate-600">Asignación desproporcionada del trabajo no remunerado (cuidados, hogar) a las mujeres, limitando su tiempo para educarse y trabajar.</p>
+                </div>
+                <!-- Card 4 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition duration-300">
+                    <div class="w-12 h-12 bg-red-100 rounded-xl flex items-center justify-center mb-6 text-red-600">
+                        <i class="ph ph-warning-circle text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-3">Violencia de Género</h3>
+                    <p class="text-slate-600">Violencia física, sexual y psicológica que funciona como mecanismo para mantener a las mujeres en posiciones de subordinación.</p>
+                </div>
+                <!-- Card 5 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition duration-300">
+                    <div class="w-12 h-12 bg-brand-100 rounded-xl flex items-center justify-center mb-6 text-brand-600">
+                        <i class="ph ph-users-three text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-3">Exclusión en el Poder</h3>
+                    <p class="text-slate-600">Falta de representación de las mujeres en puestos de liderazgo político, empresarial y judicial.</p>
+                </div>
+            </div>
+        </section>
 
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-<!-- Card 1 -->
-<div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition duration-300">
-<div class="w-12 h-12 bg-brand-100 rounded-xl flex items-center justify-center mb-6 text-brand-600">
-<i class="ph ph-mask-happy text-2xl"></i>
-</div>
-<h3 class="text-xl font-bold text-slate-800 mb-3">Normas y Estereotipos</h3>
-<p class="text-slate-600">Creencia arraigada de que existen roles "naturales" para cada género. Ej: mujeres en el cuidado, hombres en la provisión económica.</p>
-</div>
-<!-- Card 2 -->
-<div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition duration-300">
-<div class="w-12 h-12 bg-brand-100 rounded-xl flex items-center justify-center mb-6 text-brand-600">
-<i class="ph ph-scales text-2xl"></i>
-</div>
-<h3 class="text-xl font-bold text-slate-800 mb-3">Leyes Discriminatorias</h3>
-<p class="text-slate-600">Legislaciones que impiden a las mujeres heredar, abrir cuentas bancarias sin permiso, o tener el mismo derecho a pensión.</p>
-</div>
-<!-- Card 3 -->
-<div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition duration-300">
-<div class="w-12 h-12 bg-brand-100 rounded-xl flex items-center justify-center mb-6 text-brand-600">
-<i class="ph ph-briefcase text-2xl"></i>
-</div>
-<h3 class="text-xl font-bold text-slate-800 mb-3">División del Trabajo</h3>
-<p class="text-slate-600">Asignación desproporcionada del trabajo no remunerado (cuidados, hogar) a las mujeres, limitando su tiempo para educarse y trabajar.</p>
-</div>
-<!-- Card 4 -->
-<div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition duration-300">
-<div class="w-12 h-12 bg-red-100 rounded-xl flex items-center justify-center mb-6 text-red-600">
-<i class="ph ph-warning-circle text-2xl"></i>
-</div>
-<h3 class="text-xl font-bold text-slate-800 mb-3">Violencia de Género</h3>
-<p class="text-slate-600">Violencia física, sexual y psicológica que funciona como mecanismo para mantener a las mujeres en posiciones de subordinación.</p>
-</div>
-<!-- Card 5 -->
-<div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition duration-300">
-<div class="w-12 h-12 bg-brand-100 rounded-xl flex items-center justify-center mb-6 text-brand-600">
-<i class="ph ph-users-three text-2xl"></i>
-</div>
-<h3 class="text-xl font-bold text-slate-800 mb-3">Exclusión en el Poder</h3>
-<p class="text-slate-600">Falta de representación de las mujeres en puestos de liderazgo político, empresarial y judicial.</p>
-</div>
-</div>
-</section>
+        <!-- Consecuencias Section -->
+        <section class="bg-white rounded-3xl p-8 sm:p-12 shadow-sm border border-slate-100 fade-in" style="animation-delay: 0.4s;">
+            <div class="md:flex gap-12 items-center">
+                <div class="md:w-1/3 mb-8 md:mb-0">
+                    <h2 class="text-3xl font-bold text-slate-900 mb-4">Consecuencias</h2>
+                    <p class="text-slate-600 mb-6">El impacto de la desigualdad afecta profundamente el desarrollo social, económico y la calidad de vida.</p>
+                    <img src="https://images.unsplash.com/photo-1596424594611-3831b4028bc7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                         alt="" 
+                         class="rounded-xl shadow-md w-full object-cover h-64"
+                         onerror="this.src='https://via.placeholder.com/800x600?text=Impacto+Social'">
+                </div>
+                
+                <div class="md:w-2/3 space-y-6">
+                    <!-- List Items -->
+                    <div class="flex gap-4 p-4 rounded-xl hover:bg-slate-50 transition">
+                        <div class="flex-shrink-0 mt-1">
+                            <i class="ph-fill ph-coin text-amber-500 text-3xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-bold text-slate-800">Brecha Salarial</h4>
+                            <p class="text-slate-600 mt-1">Las mujeres, en promedio, ganan menos que los hombres por realizar el mismo trabajo o trabajo de igual valor.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex gap-4 p-4 rounded-xl hover:bg-slate-50 transition">
+                        <div class="flex-shrink-0 mt-1">
+                            <i class="ph-fill ph-chart-line-down text-red-500 text-3xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-bold text-slate-800">Pobreza Femenina</h4>
+                            <p class="text-slate-600 mt-1">Debido a la brecha salarial y la falta de acceso a la propiedad, las mujeres tienen una probabilidad significativamente mayor de vivir en pobreza extrema.</p>
+                        </div>
+                    </div>
 
-<!-- Consecuencias Section -->
-<section class="bg-white rounded-3xl p-8 sm:p-12 shadow-sm border border-slate-100 fade-in" style="animation-delay: 0.4s;">
-<div class="md:flex gap-12 items-center">
-<div class="md:w-1/3 mb-8 md:mb-0">
-<h2 class="text-3xl font-bold text-slate-900 mb-4">Consecuencias</h2>
-<p class="text-slate-600 mb-6">El impacto de la desigualdad afecta profundamente el desarrollo social, económico y la calidad de vida.</p>
-<img src="https://images.unsplash.com/photo-1596424594611-3831b4028bc7?ixlib=rb-4.0.3&auto=format&fit=crop&w=… 
-                         alt="" 
-                         class="rounded-xl shadow-md w-full object-cover h-64"
-                         onerror="this.src='https://via.placeholder.com/800x600?text=Impacto+Social'">
-</div>
+                    <div class="flex gap-4 p-4 rounded-xl hover:bg-slate-50 transition">
+                        <div class="flex-shrink-0 mt-1">
+                            <i class="ph-fill ph-student text-blue-500 text-3xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-bold text-slate-800">Menor Acceso a la Educación</h4>
+                            <p class="text-slate-600 mt-1">En muchas regiones, las niñas tienen menos oportunidades de recibir educación superior o básica, perpetuando el ciclo de pobreza.</p>
+                        </div>
+                    </div>
 
-<div class="md:w-2/3 space-y-6">
-<!-- List Items -->
-<div class="flex gap-4 p-4 rounded-xl hover:bg-slate-50 transition">
-<div class="flex-shrink-0 mt-1">
-<i class="ph-fill ph-coin text-amber-500 text-3xl"></i>
-</div>
-<div>
-<h4 class="text-lg font-bold text-slate-800">Brecha Salarial</h4>
-<p class="text-slate-600 mt-1">Las mujeres, en promedio, ganan menos que los hombres por realizar el mismo trabajo o trabajo de igual valor.</p>
-</div>
-</div>
+                    <div class="flex gap-4 p-4 rounded-xl hover:bg-slate-50 transition">
+                        <div class="flex-shrink-0 mt-1">
+                            <i class="ph-fill ph-heartbeat text-rose-500 text-3xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-bold text-slate-800">Problemas de Salud</h4>
+                            <p class="text-slate-600 mt-1">Mayor vulnerabilidad a la violencia sexual y reproductiva, y menor acceso a servicios de salud de calidad.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-<div class="flex gap-4 p-4 rounded-xl hover:bg-slate-50 transition">
-<div class="flex-shrink-0 mt-1">
-<i class="ph-fill ph-chart-line-down text-red-500 text-3xl"></i>
-</div>
-<div>
-<h4 class="text-lg font-bold text-slate-800">Pobreza Femenina</h4>
-<p class="text-slate-600 mt-1">Debido a la brecha salarial y la falta de acceso a la propiedad, las mujeres tienen una probabilidad significativamente mayor de vivir en pobreza extrema.</p>
-</div>
-</div>
+        <!-- Acerca de Nosotros Section -->
+        <section id="acerca" class="scroll-mt-24 fade-in" style="animation-delay: 0.6s;">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4">Acerca de Nosotros</h2>
+                <div class="w-24 h-1 bg-brand-500 mx-auto rounded-full"></div>
+            </div>
+            <div class="bg-brand-50 rounded-3xl p-8 sm:p-12 shadow-sm border border-brand-100 flex flex-col md:flex-row gap-10 items-center">
+                <div class="md:w-1/2">
+                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                         alt="" 
+                         class="rounded-2xl shadow-md w-full object-cover"
+                         onerror="this.src='https://via.placeholder.com/800x600?text=Nuestro+Equipo'">
+                </div>
+                <div class="md:w-1/2 space-y-6">
+                    <h3 class="text-2xl font-bold text-brand-900">Nuestra Misión</h3>
+                    <p class="text-slate-600 leading-relaxed">
+                        Somos una iniciativa dedicada a la concienciación y educación sobre la <strong>igualdad de género</strong>. Creemos firmemente que informar y visibilizar las problemáticas actuales es el primer paso para desmantelar los prejuicios y construir una sociedad más justa.
+                    </p>
+                    <p class="text-slate-600 leading-relaxed">
+                        Nuestro objetivo es proporcionar recursos, datos y conceptos clave de manera accesible para fomentar el diálogo, promover la equidad en todos los ámbitos sociales y empoderar a quienes sufren de discriminación.
+                    </p>
+                </div>
+            </div>
+        </section>
 
-<div class="flex gap-4 p-4 rounded-xl hover:bg-slate-50 transition">
-<div class="flex-shrink-0 mt-1">
-<i class="ph-fill ph-student text-blue-500 text-3xl"></i>
-</div>
-<div>
-<h4 class="text-lg font-bold text-slate-800">Menor Acceso a la Educación</h4>
-<p class="text-slate-600 mt-1">En muchas regiones, las niñas tienen menos oportunidades de recibir educación superior o básica, perpetuando el ciclo de pobreza.</p>
-</div>
-</div>
+        <!-- ODS Section -->
+        <section id="ods" class="scroll-mt-24 fade-in" style="animation-delay: 0.8s;">
+            <div class="bg-gradient-to-br from-orange-500 to-red-600 rounded-3xl p-8 sm:p-12 shadow-lg text-white">
+                <div class="md:flex gap-12 items-center">
+                    <div class="md:w-2/3 space-y-6">
+                        <div class="inline-flex items-center gap-2 px-4 py-2 bg-white/20 rounded-full text-sm font-semibold backdrop-blur-sm">
+                            <i class="ph-fill ph-globe-hemisphere-west text-lg"></i> Agenda 2030 de la ONU
+                        </div>
+                        <h2 class="text-3xl sm:text-4xl font-bold mb-4">Objetivo 5: Igualdad de Género</h2>
+                        <p class="text-red-50 text-lg leading-relaxed mb-6">
+                            Los <strong>Objetivos de Desarrollo Sostenible (ODS)</strong> son un llamado universal a la acción. El ODS 5 busca específicamente lograr la igualdad entre los géneros y empoderar a todas las mujeres y las niñas, ya que es un fundamento esencial para construir un mundo pacífico y próspero.
+                        </p>
+                        <ul class="space-y-4">
+                            <li class="flex items-start gap-3">
+                                <i class="ph-fill ph-check-circle text-2xl text-orange-200 shrink-0 mt-1"></i>
+                                <span>Poner fin a todas las formas de discriminación contra todas las mujeres y las niñas en todo el mundo.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="ph-fill ph-check-circle text-2xl text-orange-200 shrink-0 mt-1"></i>
+                                <span>Eliminar todas las formas de violencia en los ámbitos público y privado, incluidas la trata y la explotación.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="ph-fill ph-check-circle text-2xl text-orange-200 shrink-0 mt-1"></i>
+                                <span>Asegurar la participación plena y efectiva de las mujeres y la igualdad de oportunidades de liderazgo a todos los niveles.</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="md:w-1/3 mt-8 md:mt-0 flex justify-center">
+                        <div class="bg-white p-6 rounded-2xl shadow-2xl transform rotate-3 hover:rotate-0 transition duration-300">
+                            <div class="bg-red-500 w-48 h-48 rounded-xl flex flex-col items-center justify-center text-white p-4 text-center">
+                                <span class="text-6xl font-black mb-2">5</span>
+                                <span class="font-bold text-sm uppercase leading-tight">Igualdad<br>de Género</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-<div class="flex gap-4 p-4 rounded-xl hover:bg-slate-50 transition">
-<div class="flex-shrink-0 mt-1">
-<i class="ph-fill ph-heartbeat text-rose-500 text-3xl"></i>
-</div>
-<div>
-<h4 class="text-lg font-bold text-slate-800">Problemas de Salud</h4>
-<p class="text-slate-600 mt-1">Mayor vulnerabilidad a la violencia sexual y reproductiva, y menor acceso a servicios de salud de calidad.</p>
-</div>
-</div>
-</div>
-</div>
-</section>
+        <!-- Blog Section -->
+        <section id="blog" class="scroll-mt-24 fade-in" style="animation-delay: 1.0s;">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4">Blog y Artículos</h2>
+                <div class="w-24 h-1 bg-brand-500 mx-auto rounded-full"></div>
+            </div>
+            
+            <article class="bg-white rounded-3xl shadow-sm border border-slate-100 overflow-hidden max-w-5xl mx-auto">
+                <img src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" 
+                     alt="" 
+                     class="w-full h-64 sm:h-96 object-cover"
+                     onerror="this.src='https://via.placeholder.com/1200x600?text=Mujeres+en+el+Deporte'">
+                
+                <div class="p-8 sm:p-12">
+                    <div class="mb-6 flex items-center gap-4 text-sm text-slate-500 font-medium">
+                        <span class="bg-brand-100 text-brand-700 py-1 px-3 rounded-full">Deportes</span>
+                        <span class="flex items-center gap-1"><i class="ph-fill ph-star text-amber-400"></i> Artículo Destacado</span>
+                    </div>
+                    
+                    <h3 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-6 leading-tight">
+                        Romper el Silencio: La Realidad de la Violencia de Género en el Deporte
+                    </h3>
+                    
+                    <div class="prose prose-lg prose-slate max-w-none text-slate-600">
+                        <p class="text-xl text-slate-700 font-medium mb-6 leading-relaxed">
+                            El deporte siempre ha sido celebrado como el espacio definitivo para la salud, la superación y el trabajo en equipo. Sin embargo, detrás de los reflectores, las medallas y los discursos de sana convivencia, se esconde una realidad incómoda pero urgente de visibilizar: las mujeres atletas siguen compitiendo en una cancha profundamente dispar y violenta.
+                        </p>
+                        
+                        <p class="mb-8 leading-relaxed">
+                            Analizando las posturas de legisladores, instituciones académicas como la UNAM, organismos internacionales como ONU Mujeres y el periodismo deportivo, es momento de desarmar la estructura de una problemática que no solo afecta el rendimiento de las atletas, sino su dignidad y sus vidas.
+                        </p>
 
-<!-- Acerca de Nosotros Section -->
-<section id="acerca" class="scroll-mt-24 fade-in" style="animation-delay: 0.6s;">
-<div class="text-center mb-12">
-<h2 class="text-3xl font-bold text-slate-900 mb-4">Acerca de Nosotros</h2>
-<div class="w-24 h-1 bg-brand-500 mx-auto rounded-full"></div>
-</div>
-<div class="bg-brand-50 rounded-3xl p-8 sm:p-12 shadow-sm border border-brand-100 flex flex-col md:flex-row gap-10 items-center">
-<div class="md:w-1/2">
-<img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&auto=format&fit=crop&w=… 
-                         alt="" 
-                         class="rounded-2xl shadow-md w-full object-cover"
-                         onerror="this.src='https://via.placeholder.com/800x600?text=Nuestro+Equipo'">
-</div>
-<div class="md:w-1/2 space-y-6">
-<h3 class="text-2xl font-bold text-brand-900">Nuestra Misión</h3>
-<p class="text-slate-600 leading-relaxed">
-                        Somos una iniciativa dedicada a la concienciación y educación sobre la <strong>igualdad de género</strong>. Creemos firmemente que informar y visibilizar las problemáticas actuales es el primer paso para desmantelar los prejuicios y construir una sociedad más justa.
-</p>
-<p class="text-slate-600 leading-relaxed">
-                        Nuestro objetivo es proporcionar recursos, datos y conceptos clave de manera accesible para fomentar el diálogo, promover la equidad en todos los ámbitos sociales y empoderar a quienes sufren de discriminación.
-</p>
-</div>
-</div>
-</section>
+                        <h4 class="text-2xl font-bold text-slate-800 mb-6 border-b border-slate-100 pb-2">El Diagnóstico: ¿Cómo se vive la violencia en la cancha?</h4>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 my-8">
+                            <div class="bg-slate-50 p-6 rounded-xl border border-slate-100 hover:shadow-md transition">
+                                <h5 class="font-bold text-brand-700 mb-3 flex items-center gap-2"><i class="ph-fill ph-warning-octagon text-2xl"></i> 1. El abuso de poder</h5>
+                                <p class="text-sm"><strong>Acoso y hostigamiento.</strong> Entrenadores o directivos utilizan su posición de autoridad para ejercer violencia psicológica y sexual. El gran freno es el miedo fundado a represalias, a ser congeladas o ver destruida su carrera.</p>
+                            </div>
+                            <div class="bg-slate-50 p-6 rounded-xl border border-slate-100 hover:shadow-md transition">
+                                <h5 class="font-bold text-brand-700 mb-3 flex items-center gap-2"><i class="ph-fill ph-users text-2xl"></i> 2. La normalización cultural</h5>
+                                <p class="text-sm">Desde la etapa escolar, el deporte es masculinizado. Se justifican comentarios despectivos sobre los cuerpos, humillación bajo la bandera de "exigencia" y la infantilización de sus logros en los medios.</p>
+                            </div>
+                            <div class="bg-slate-50 p-6 rounded-xl border border-slate-100 hover:shadow-md transition">
+                                <h5 class="font-bold text-brand-700 mb-3 flex items-center gap-2"><i class="ph-fill ph-wallet text-2xl"></i> 3. Violencia económica</h5>
+                                <p class="text-sm"><strong>La brecha que asfixia.</strong> Mientras el sector masculino absorbe la prioridad en presupuestos e instalaciones, las atletas sufren condiciones precarias, debiendo elegir entre el deporte o la supervivencia financiera.</p>
+                            </div>
+                        </div>
 
-<!-- ODS Section -->
-<section id="ods" class="scroll-mt-24 fade-in" style="animation-delay: 0.8s;">
-<div class="bg-gradient-to-br from-orange-500 to-red-600 rounded-3xl p-8 sm:p-12 shadow-lg text-white">
-<div class="md:flex gap-12 items-center">
-<div class="md:w-2/3 space-y-6">
-<div class="inline-flex items-center gap-2 px-4 py-2 bg-white/20 rounded-full text-sm font-semibold backdrop-blur-sm">
-<i class="ph-fill ph-globe-hemisphere-west text-lg"></i> Agenda 2030 de la ONU
-</div>
-<h2 class="text-3xl sm:text-4xl font-bold mb-4">Objetivo 5: Igualdad de Género</h2>
-<p class="text-red-50 text-lg leading-relaxed mb-6">
-                            Los <strong>Objetivos de Desarrollo Sostenible (ODS)</strong> son un llamado universal a la acción. El ODS 5 busca específicamente lograr la igualdad entre los géneros y empoderar a todas las mujeres y las niñas, ya que es un fundamento esencial para construir un mundo pacífico y próspero.
-</p>
-<ul class="space-y-4">
-<li class="flex items-start gap-3">
-<i class="ph-fill ph-check-circle text-2xl text-orange-200 shrink-0 mt-1"></i>
-<span>Poner fin a todas las formas de discriminación contra todas las mujeres y las niñas en todo el mundo.</span>
-</li>
-<li class="flex items-start gap-3">
-<i class="ph-fill ph-check-circle text-2xl text-orange-200 shrink-0 mt-1"></i>
-<span>Eliminar todas las formas de violencia en los ámbitos público y privado, incluidas la trata y la explotación.</span>
-</li>
-<li class="flex items-start gap-3">
-<i class="ph-fill ph-check-circle text-2xl text-orange-200 shrink-0 mt-1"></i>
-<span>Asegurar la participación plena y efectiva de las mujeres y la igualdad de oportunidades de liderazgo a todos los niveles.</span>
-</li>
-</ul>
-</div>
-<div class="md:w-1/3 mt-8 md:mt-0 flex justify-center">
-<div class="bg-white p-6 rounded-2xl shadow-2xl transform rotate-3 hover:rotate-0 transition duration-300">
-<div class="bg-red-500 w-48 h-48 rounded-xl flex flex-col items-center justify-center text-white p-4 text-center">
-<span class="text-6xl font-black mb-2">5</span>
-<span class="font-bold text-sm uppercase leading-tight">Igualdad<br>de Género</span>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
+                        <div class="my-10 bg-brand-50 p-8 rounded-2xl border border-brand-100">
+                            <h4 class="text-2xl font-bold text-slate-800 mb-4">La Radiografía Numérica: Cifras del problema</h4>
+                            <p class="mb-4">Para entender la magnitud del desafío, las estadísticas recopiladas por organismos internacionales revelan disparidades brutales:</p>
+                            <ul class="space-y-3 mb-6">
+                                <li class="flex gap-3 items-start">
+                                    <i class="ph-fill ph-chart-pie-slice text-brand-500 mt-1 text-xl"></i>
+                                    <span>La <strong>violencia psicológica</strong> (gritos, humillaciones y presión desmedida) afecta a cerca del <strong>45%</strong> de las deportistas durante su formación.</span>
+                                </li>
+                                <li class="flex gap-3 items-start">
+                                    <i class="ph-fill ph-warning text-brand-500 mt-1 text-xl"></i>
+                                    <span>Se estima que entre el <strong>10% y el 15%</strong> de las atletas juveniles y de alto rendimiento han enfrentado situaciones de <strong>acoso o abuso sexual</strong>.</span>
+                                </li>
+                            </ul>
+                        </div>
 
-<!-- Enlaces Adicionales Section -->
-<section class="text-center py-8">
-<h3 class="text-2xl font-bold text-slate-800 mb-6">Para más información</h3>
-<div class="flex flex-wrap justify-center gap-4">
-<a href="https://definicion.de/desigualdad-de-genero/" target="_blank" class="px-5 py-2 bg-white border border-slate-200 rounded-full text-slate-600 hover:border-brand-500 hover:text-brand-600 transition shadow-sm text-sm">
-Definición.de
-</a>
-<a href="https://saludvital.cl/preguntas/desigualdad-de-genero-causas-consecuencias-y-soluciones/" target="_blank" class="px-5 py-2 bg-white border border-slate-200 rounded-full text-slate-600 hover:border-brand-500 hover:text-brand-600 transition shadow-sm text-sm">
-                    Salud Vital
-</a>
-<a href="https://surt.org/es/desigualdad-de-genero/" target="_blank" class="px-5 py-2 bg-white border border-slate-200 rounded-full text-slate-600 hover:border-brand-500 hover:text-brand-600 transition shadow-sm text-sm">
-                    Fundació Surt
-</a>
-</div>
-</section>
+                        <h5 class="text-xl font-bold text-slate-800 mb-4">La cancha comercial: Una brecha abismal</h5>
+                        <div class="overflow-x-auto mb-10">
+                            <table class="w-full text-left border-collapse rounded-xl overflow-hidden shadow-sm border border-slate-200">
+                                <thead class="bg-slate-800 text-white">
+                                    <tr>
+                                        <th class="p-4 font-semibold">Factor de Análisis</th>
+                                        <th class="p-4 font-semibold">Sector Masculino</th>
+                                        <th class="p-4 font-semibold">Sector Femenino</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="text-sm">
+                                    <tr class="bg-white hover:bg-slate-50 transition border-b border-slate-100">
+                                        <td class="p-4 font-bold text-slate-800">Ingresos</td>
+                                        <td class="p-4 text-slate-600">Contratos millonarios y sueldos base garantizados.</td>
+                                        <td class="p-4 text-red-600 font-medium">Suelen percibir entre el 1% y el 5% en comparación con sus pares masculinos.</td>
+                                    </tr>
+                                    <tr class="bg-slate-50 hover:bg-slate-100 transition border-b border-slate-100">
+                                        <td class="p-4 font-bold text-slate-800">Inversión Publicitaria</td>
+                                        <td class="p-4 text-slate-600">Se queda con más del 90% del pastel de patrocinios globales.</td>
+                                        <td class="p-4 text-red-600 font-medium">Recibe menos del 10% del presupuesto de las marcas comerciales.</td>
+                                    </tr>
+                                    <tr class="bg-white hover:bg-slate-50 transition border-b border-slate-100">
+                                        <td class="p-4 font-bold text-slate-800">Espacio en Medios</td>
+                                        <td class="p-4 text-slate-600">Monopoliza la agenda deportiva de televisión, prensa y radio.</td>
+                                        <td class="p-4 text-red-600 font-medium">Recibe únicamente entre el 4% y el 7% de la cobertura mediática total.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
 
-</main>
+                        <div class="bg-brand-900 text-white p-8 sm:p-10 rounded-2xl shadow-xl relative overflow-hidden">
+                            <!-- Decorational background icon -->
+                            <i class="ph-fill ph-target text-9xl absolute -right-10 -top-10 text-white opacity-5"></i>
+                            
+                            <h4 class="text-2xl font-bold mb-4 text-white relative z-10">Del Diagnóstico a la Acción: ¿Cómo cambiar las reglas?</h4>
+                            <p class="mb-6 text-brand-100 relative z-10">Erradicar esta problemática no debe caer únicamente sobre las víctimas. Exige un compromiso institucional en tres frentes:</p>
+                            
+                            <ul class="space-y-5 relative z-10">
+                                <li class="flex gap-4 items-start">
+                                    <div class="bg-brand-700 p-2 rounded-lg shrink-0 mt-1">
+                                        <i class="ph-fill ph-gavel text-xl text-white"></i>
+                                    </div>
+                                    <div>
+                                        <strong class="block text-lg text-brand-50 mb-1">Reformas Legales y Protocolos</strong>
+                                        <span class="text-brand-100 text-sm">Es urgente tipificar de forma severa estas conductas, garantizando canales de denuncia anónimos y seguros.</span>
+                                    </div>
+                                </li>
+                                <li class="flex gap-4 items-start">
+                                    <div class="bg-brand-700 p-2 rounded-lg shrink-0 mt-1">
+                                        <i class="ph-fill ph-handshake text-xl text-white"></i>
+                                    </div>
+                                    <div>
+                                        <strong class="block text-lg text-brand-50 mb-1">Aliados Activos</strong>
+                                        <span class="text-brand-100 text-sm">Como promueve ONU Mujeres, es vital involucrar a clubes, ligas y atletas masculinos para desmontar los estereotipos desde la raíz.</span>
+                                    </div>
+                                </li>
+                                <li class="flex gap-4 items-start">
+                                    <div class="bg-brand-700 p-2 rounded-lg shrink-0 mt-1">
+                                        <i class="ph-fill ph-graduation-cap text-xl text-white"></i>
+                                    </div>
+                                    <div>
+                                        <strong class="block text-lg text-brand-50 mb-1">Profesionalización con Perspectiva de Género</strong>
+                                        <span class="text-brand-100 text-sm">Exigir que los cuerpos técnicos y directivos estén capacitados para asegurar entornos libres de discriminación.</span>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="mt-10 p-6 border-l-4 border-brand-500 bg-white shadow-sm rounded-r-xl">
+                            <p class="text-lg font-medium text-slate-800 italic leading-relaxed m-0">
+                                "El deporte tiene un potencial increíble para empoderar a las niñas y mujeres, brindándoles herramientas de liderazgo, autonomía y seguridad. Pero para que esa promesa sea real, primero debemos asegurar que el espacio donde entrenan sea, por fin, un lugar seguro."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </section>
 
-<!-- Footer -->
-<footer class="bg-slate-900 text-slate-300 py-12 mt-10">
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8">
-<div>
-<div class="flex items-center mb-4">
-<i class="ph-fill ph-scales text-brand-400 text-3xl mr-2"></i>
-<span class="font-bold text-xl text-white tracking-tight">Igualdad<span class="text-brand-400">Género</span></span>
-</div>
-<p class="text-sm text-slate-400 mt-2">
-                    Información recopilada para concientizar sobre la importancia de la igualdad de derechos y oportunidades.
-</p>
-</div>
-<div>
-<h4 class="text-white font-semibold mb-4">Navegación</h4>
-<ul class="space-y-2 text-sm">
-<li><a href="#" class="hover:text-brand-400 transition">Información</a></li>
-<li><a href="#" class="hover:text-brand-400 transition">Acerca de nosotros</a></li>
-<li><a href="#" class="hover:text-brand-400 transition">Objetivos de Desarrollo Sostenible</a></li>
-<li><a href="#" class="hover:text-brand-400 transition">Cómo combatirlo</a></li>
-</ul>
-</div>
-<div>
-<h4 class="text-white font-semibold mb-4">Contacto y Ayuda</h4>
-<ul class="space-y-2 text-sm">
-<li><a href="#" class="hover:text-brand-400 transition flex items-center"><i class="ph ph-warning mr-2"></i> Denuncias</a></li>
-<li><a href="#" class="hover:text-brand-400 transition flex items-center"><i class="ph ph-chat-teardrop mr-2"></i> Comentarios</a></li>
-<li><a href="#" class="hover:text-brand-400 transition flex items-center"><i class="ph ph-share-network mr-2"></i> Redes Sociales</a></li>
-</ul>
-</div>
-</div>
-<div class="border-t border-slate-800 mt-8 pt-8 text-center text-sm text-slate-500">
-&copy; 2026 Plataforma de Información sobre Igualdad de Género.
-</div>
-</footer>
+        <!-- Enlaces Adicionales Section -->
+        <section class="text-center py-8">
+            <h3 class="text-2xl font-bold text-slate-800 mb-6">Para más información</h3>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="https://definicion.de/desigualdad-de-genero/" target="_blank" class="px-5 py-2 bg-white border border-slate-200 rounded-full text-slate-600 hover:border-brand-500 hover:text-brand-600 transition shadow-sm text-sm">
+                    Definición.de
+                </a>
+                <a href="https://saludvital.cl/preguntas/desigualdad-de-genero-causas-consecuencias-y-soluciones/" target="_blank" class="px-5 py-2 bg-white border border-slate-200 rounded-full text-slate-600 hover:border-brand-500 hover:text-brand-600 transition shadow-sm text-sm">
+                    Salud Vital
+                </a>
+                <a href="https://surt.org/es/desigualdad-de-genero/" target="_blank" class="px-5 py-2 bg-white border border-slate-200 rounded-full text-slate-600 hover:border-brand-500 hover:text-brand-600 transition shadow-sm text-sm">
+                    Fundació Surt
+                </a>
+            </div>
+        </section>
 
-<!-- Interactive Script for Mobile Menu -->
-<script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const btn = document.getElementById('mobile-menu-btn');
-            const menu = document.getElementById('mobile-menu');
-            const icon = btn.querySelector('i');
+    </main>
 
-            btn.addEventListener('click', () => {
-                menu.classList.toggle('hidden');
-                if (menu.classList.contains('hidden')) {
-                    icon.classList.remove('ph-x');
-                    icon.classList.add('ph-list');
-                } else {
-                    icon.classList.remove('ph-list');
-                    icon.classList.add('ph-x');
-                }
-            });
-        });
-</script>
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-300 py-12 mt-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div>
+                <div class="flex items-center mb-4">
+                    <i class="ph-fill ph-scales text-brand-400 text-3xl mr-2"></i>
+                    <span class="font-bold text-xl text-white tracking-tight">Igualdad<span class="text-brand-400">Género</span></span>
+                </div>
+                <p class="text-sm text-slate-400 mt-2">
+                    Información recopilada para concientizar sobre la importancia de la igualdad de derechos y oportunidades.
+                </p>
+            </div>
+            <div>
+                <h4 class="text-white font-semibold mb-4">Navegación</h4>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="#informacion" class="hover:text-brand-400 transition">Información</a></li>
+                    <li><a href="#acerca" class="hover:text-brand-400 transition">Acerca de nosotros</a></li>
+                    <li><a href="#ods" class="hover:text-brand-400 transition">Objetivos de Desarrollo Sostenible</a></li>
+                    <li><a href="#blog" class="hover:text-brand-400 transition">Blog y Artículos</a></li>
+                    <li><a href="#" class="hover:text-brand-400 transition">Cómo combatirlo</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-semibold mb-4">Contacto y Ayuda</h4>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="#" class="hover:text-brand-400 transition flex items-center"><i class="ph ph-warning mr-2"></i> Denuncias</a></li>
+                    <li><a href="#" class="hover:text-brand-400 transition flex items-center"><i class="ph ph-chat-teardrop mr-2"></i> Comentarios</a></li>
+                    <li><a href="#" class="hover:text-brand-400 transition flex items-center"><i class="ph ph-share-network mr-2"></i> Redes Sociales</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="border-t border-slate-800 mt-8 pt-8 text-center text-sm text-slate-500">
+            &copy; 2026 Plataforma de Información sobre Igualdad de Género.
+        </div>
+    </footer>
+
+    <!-- Interactive Script for Mobile Menu -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const btn = document.getElementById('mobile-menu-btn');
+            const menu = document.getElementById('mobile-menu');
+            const icon = btn.querySelector('i');
+
+            btn.addEventListener('click', () => {
+                menu.classList.toggle('hidden');
+                if (menu.classList.contains('hidden')) {
+                    icon.classList.remove('ph-x');
+                    icon.classList.add('ph-list');
+                } else {
+                    icon.classList.remove('ph-list');
+                    icon.classList.add('ph-x');
+                }
+            });
+        });
+    </script>
 </body>
 </html>
